@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  background:#ffd6e5;
+  font-family:'Playfair Display', serif;
+  overflow:hidden;
+}
+
+/* Wrapper */
+.wrapper{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+}
+
+/* HEART */
+.heart-btn{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:#ff4d6d;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,77,109,.45);
+  transition:transform .2s ease;
+  z-index:5;
+}
+
+.heart-btn:active{
+  transform:scale(0.95);
+}
+
+.heart-btn span{
+  font-size:38px;
+  color:#fff;
+}
+
+/* TEXT UNDER HEART */
+.heart-text{
+  margin-top:14px;
+  font-size:16px;
+  color:#000;
+  text-align:center;
+  padding:0 20px;
+}
+
+/* ENVELOPE */
+.envelope{
+  position:absolute;
+  width:340px;
+  height:220px;
+  background:#ff758f;
+  border-radius:14px;
+  box-shadow:0 25px 60px rgba(0,0,0,.25);
+  transform:scale(0);
+  transition:transform .7s ease;
+}
+
+.envelope::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:#ff4d6d;
+  clip-path:polygon(0 0,100% 0,50% 55%);
+  transform-origin:top;
+  transition:transform .8s ease;
+}
+
+/* CARD */
+.card{
+  position:absolute;
+  width:90vw;
+  max-width:900px;
+  height:82vh;
+  background:#ffffff;
+  border-radius:22px;
+  padding:40px;
+  box-shadow:0 35px 100px rgba(0,0,0,.3);
+  opacity:0;
+  transform:translateY(80px);
+  transition:all .9s ease;
+  overflow:auto;
+  color:#2a2a2a;
+}
+
+/* TEXT */
+.card h1{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:28px;
+}
+
+.card p{
+  font-size:19px;
+  line-height:1.8;
+}
+
+/* STATES */
+.show-envelope .envelope{
+  transform:scale(1);
+}
+
+.open-envelope .envelope::before{
+  transform:rotateX(180deg);
+}
+
+.show-card .card{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE TWEAKS */
+@media(max-width:600px){
+  .card{
+    padding:30px 22px;
+  }
+  .card h1{
+    font-size:28px;
+  }
+  .card p{
+    font-size:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper" id="wrapper">
+
+  <div class="heart-btn" id="heart">
+    <span>❤️</span>
+  </div>
+
+  <div class="heart-text" id="heartText">
+    Tap on the heart, there is something for you
+  </div>
+
+  <div class="envelope"></div>
+
+  <div class="card">
+    <h1>Hey my love,</h1>
+
+    <p>
+    I just wanted to pause for a moment and say thank you — not for one thing, but for everything.<br><br>
+
+Thank you for coming into my life when you did. You didn’t just arrive; you changed things.
+You made my days lighter, my thoughts calmer, and my heart feel like it finally found a place
+where it belongs. I don’t think you realize how much your presence alone means to me.<br><br>
+
+Thank you for the little things — for listening when I talk too much, for understanding me even
+when I don’t explain myself well, for staying when things aren’t perfect. Thank you for your
+patience, your kindness, your laughter, and the way you make ordinary moments feel special.<br><br>
+
+You’ve supported me in ways you probably don’t even notice. You’ve believed in me, cared for me,
+and reminded me that I’m not alone. Because of you, I smile more, I hope more, and I feel stronger.<br><br>
+
+As this year comes to an end, I just want you to know how grateful I am that this was the year
+you came into my life. This year became meaningful because of you, and I’ll always be thankful
+for that.<br><br>
+
+And as we step into the next year, I hope we keep growing — together and as individuals.
+I want us to become better, stronger, and happier versions of ourselves, supporting each other
+just like we do now. If this year was beautiful with you by my side, I can only hope the next
+one is even better — together.<br><br>
+
+No matter where life takes us, please remember this: you matter to me deeply, and I appreciate
+you more than words can fully say..<br><br>
+
+    <strong>Always, ❤️</strong>
+    </p>
+  </div>
+
+</div>
+
+<script>
+const wrapper = document.getElementById('wrapper');
+const heart = document.getElementById('heart');
+const heartText = document.getElementById('heartText');
+
+heart.addEventListener('click', () => {
+  heart.style.display = 'none';
+  heartText.style.display = 'none';
+
+  wrapper.classList.add('show-envelope');
+
+  setTimeout(() => {
+    wrapper.classList.add('open-envelope');
+  }, 600);
+
+  setTimeout(() => {
+    wrapper.classList.add('show-card');
+  }, 1300);
+});
+</script>
+
+</body>
+</html>
